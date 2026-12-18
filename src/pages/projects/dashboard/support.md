@@ -18,4 +18,4 @@ Remove private notification text, names, exact locations and installation identi
 
 ## Downloads
 
-The [product page](/projects/dashboard/) links to the current published version in Pebble Store and its matching GitHub PBW. For earlier versions, see [GitHub releases](https://github.com/xefensor/pebble-app-dashboard/releases).
+The [product page](/projects/dashboard/) links to the current published version in Pebble Store. For earlier source releases and downloads, see [GitHub releases](https://github.com/xefensor/pebble-app-dashboard/releases).

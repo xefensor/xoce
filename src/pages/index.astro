@@ -4,6 +4,8 @@ import { sitePath } from '../lib/site';
 import { consumerProjects } from '../data/projects';
 import WatchPreview from '../components/WatchPreview.astro';
 import ProductCollection from '../components/ProductCollection.astro';
+import CatalogueNav from '../components/CatalogueNav.astro';
+import RecentUpdates from '../components/RecentUpdates.astro';
 import Icon from '../components/Icon.astro';
 import ActivityExplainer from '../components/ActivityExplainer.astro';
 import ProductArtwork from '../components/ProductArtwork.astro';
@@ -20,6 +22,8 @@ const halftone=consumerProjects.find(p=>p.slug==='halftone')!;
       <p class="hero-evidence">Actual app screens · example data</p>
     </div>
   </section>
+  <CatalogueNav/>
+  <RecentUpdates/>
   <ProductCollection/>
   <ActivityExplainer/>
 

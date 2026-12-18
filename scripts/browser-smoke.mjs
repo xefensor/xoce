@@ -451,8 +451,9 @@ async function runChecks() {
     if(project.publication==='preview')assert.equal(await client.evaluate(`Array.from(document.querySelectorAll('main a')).some(a=>/apps\.repebble\.com|\.pbw(?:$|[?#])/.test(a.href))`),false,'Preview must not offer invented Store or older PBW installation');
     if(project.publication==='published') {
       const actions=await client.evaluate(`Array.from(document.querySelectorAll('[data-install-state] a')).map(a=>({href:a.href,visible:a.getClientRects().length>0}))`);
-      for(const destination of [project.storeUrl,project.download])assert.ok(actions.some(action=>action.href===destination&&action.visible),'Published Store and exact PBW actions must be visible: '+project.slug);
-      assert.equal(await client.evaluate(`document.querySelector('.manual-download').textContent.includes(${JSON.stringify('v'+project.version)})`),true,'Download identifies the verified version');
+      for(const destination of [project.storeUrl,project.download].filter(Boolean))assert.ok(actions.some(action=>action.href===destination&&action.visible),'Published Store and exact PBW actions must be visible: '+project.slug);
+      if (project.download) assert.equal(await client.evaluate(`document.querySelector('.manual-download').textContent.includes(${JSON.stringify('v'+project.version)})`),true,'Download identifies the verified version');
+      else assert.equal(await client.evaluate(`document.querySelector('.manual-download')===null`),true,'Store-only release must not show a stale download');
       assert.ok(await client.evaluate(`Array.from(document.querySelectorAll('main a')).some(a=>a.href===${JSON.stringify(project.repo)})`),'Source link matches the product repository');
     }
     for(const destination of [project.supportUrl,project.privacyUrl])assert.ok(await client.evaluate(`!!document.querySelector('main a[href='+${JSON.stringify(JSON.stringify(sitePath(destination)))}+']')`));
@@ -549,6 +550,17 @@ async function runChecks() {
   passed('Reduced motion/transparency render without layout loss');
   await client.send('Emulation.setScriptExecutionDisabled',{value:true});scriptingEnabled=false;
   for(const route of ['/','/projects/',...productRoutes,'/docs/',...referenceRoutes,'/projects/timer/privacy/']){await navigate(route);await noOverflow(route,390);await productArtworkCheck(route);}
+  for (const route of ['/','/projects/']) {
+    await navigate(route);
+    await click('[data-catalogue-nav] a[href="#weather"]');
+    await until(`location.hash==='#weather' && document.querySelector('#weather [data-project-kind="plugin"]')!==null`,'weather category jump reaches the plugin');
+  }
+  await navigate('/');
+  if (await client.evaluate(`!!document.querySelector('.recent-updates a[href$="/timer/#release-highlights-title"]')`)) {
+    await click('.recent-updates a[href$="/timer/#release-highlights-title"]');
+    await until(`location.hash==='#release-highlights-title' && document.getElementById('release-highlights-title')?.textContent.includes(${JSON.stringify('v'+catalogueProducts.find(p=>p.slug==='timer').version)})`,'Timer release link reaches its changelog');
+  }
+  passed('Catalogue jumps and release notes are reachable without JavaScript');
   await illustratedSetupCheck('no-javascript');passed('Illustrated setup switches to Halftone and loads its phone examples without JavaScript');
   await navigate('/projects/timer/');await click('label[for="timer-gabbro"]');assert.equal(await client.evaluate(`document.getElementById('timer-gabbro').checked`),true);assert.ok(await client.evaluate(`document.querySelector('.stage-gabbro').getClientRects().length>0`));await screenshot('timer-round2-no-javascript');
   await navigate('/docs/');await guideContentsJump(false);passed('Navigation, reading and shape selection work without JavaScript');
@@ -562,7 +574,7 @@ async function runChecks() {
   for(const project of catalogueProducts.filter(project=>project.publication==='published')) {
     await navigate(`/projects/${project.slug}/`);
     const links=await client.evaluate(`Array.from(document.querySelectorAll('main a')).map(a=>a.href)`);
-    for(const destination of [project.storeUrl,project.download,project.repo])assert.ok(links.includes(destination),'Verified installation/source links work without JavaScript: '+project.slug);
+    for(const destination of [project.storeUrl,project.download,project.repo].filter(Boolean))assert.ok(links.includes(destination),'Verified installation/source links work without JavaScript: '+project.slug);
   }
   await navigate('/docs/');
   assert.equal(await client.evaluate(`document.querySelector('[data-setup-availability]').dataset.setupAvailability`),catalogueProducts.every(project=>project.publication==='published')?'published':'preparation');

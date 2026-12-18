@@ -31,7 +31,7 @@ Dynamic, Halftone, Dashboard, Timer, Open Activity and ČHMÚ Weather are publis
 
 [Screenshot metadata](src/data/launch-screenshots.json), [asset provenance](docs/asset-provenance.json) and [policy provenance](docs/policy-provenance.json) distinguish native emulator images, packaged settings previews and app-owned privacy documents. Historical images keep their original bytes and records.
 
-Store is the primary installation action for a verified published product; a matching GitHub PBW is secondary. A preview has no active installation link. Support and privacy are available beneath each `/projects/{slug}/` route. All previous routes and documentation anchors remain compatible.
+Store is the primary installation action for a verified published product; a byte-matched GitHub PBW is secondary when available. Store-only updates never suggest an older download. A preview has no active installation link. Support and privacy are available beneath each `/projects/{slug}/` route. All previous routes and documentation anchors remain compatible.
 
 Documentation starts with [user guides](https://xefensor.github.io/xoce/docs/), [Developers](https://xefensor.github.io/xoce/docs/develop/) and [Design](https://xefensor.github.io/xoce/docs/design/). Current design references include rendered specimens and version-labelled native examples. Earlier studies remain separately labelled under Design history rather than defining current behaviour.
 
@@ -39,7 +39,7 @@ Public standalone library packages are Activities 0.4.4 (prerelease), Core 0.5.2
 
 ## Publication
 
-See the [launch checklist](docs/launch-checklist.md). All six current releases passed activation verification on 2026-11-14. `npm run check:launch` verifies public Store UUID/version/platform metadata, GitHub release assets and exact matching PBW bytes; rerun it when publication metadata changes. The main-only Pages workflow uses `npm run check:deployment`, which verifies published records and also permits honestly labelled preview records.
+See the [launch checklist](docs/launch-checklist.md). The original six releases passed activation verification on 2026-11-14. `npm run check:launch` verifies public Store UUID/version/platform metadata, GitHub release assets and exact matching PBW bytes; rerun it when publication metadata changes. The main-only Pages workflow uses `npm run check:deployment`, which verifies current Store UUIDs, versions, platforms and PBW hashes. It also checks exact GitHub bytes wherever a download is offered. Preview records have no install links.
 
 Checks do not upload or publish apps. An authorized push to `main` deploys the website only after the build, reference, browser and deployment checks pass. App releases and their immutable artifacts are maintained in their own repositories.
 

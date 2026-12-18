@@ -1,0 +1,35 @@
+---
+import Icon from './Icon.astro';
+
+const links = [
+  { id: 'watchfaces', label: 'Watchfaces', note: 'Change your everyday clock', icon: 'watch' },
+  { id: 'watch-apps', label: 'Watch apps', note: 'Timers, dashboard and shortcuts', icon: 'grid' },
+  { id: 'weather', label: 'Weather plugin', note: 'Czech forecasts and stations', icon: 'sun' },
+];
+---
+<nav class="catalogue-nav" aria-label="Product categories" data-catalogue-nav>
+  <ul>
+    {links.map(({id, label, note, icon}) => (
+      <li><a href={`#${id}`}>
+        <span class="category-icon"><Icon name={icon} size={21}/></span>
+        <span><strong>{label}</strong><small>{note}</small></span>
+        <Icon name="chevron" size={16} class="category-arrow"/>
+      </a></li>
+    ))}
+  </ul>
+</nav>
+<style>
+  .catalogue-nav { margin-block: 0 34px; }
+  .catalogue-nav ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; list-style: none; margin: 0; padding: 0; }
+  .catalogue-nav a { height: 100%; display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 12px; min-height: 64px; padding: 10px 14px; color: inherit; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; }
+  .catalogue-nav a:hover { border-color: var(--accent-text); }
+  .catalogue-nav strong { display: block; font-size: .99rem; }
+  .catalogue-nav small { display: block; color: var(--muted); line-height: 1.35; }
+  .category-icon { display: grid; place-items: center; width: 34px; height: 34px; background: color-mix(in srgb,var(--accent-text) 10%,transparent); color: var(--accent-text); border-radius: 8px; }
+  .catalogue-nav :global(.category-arrow) { color: var(--accent-text); }
+  @media (max-width: 700px) {
+    .catalogue-nav { margin-bottom: 24px; }
+    .catalogue-nav ul { grid-template-columns: 1fr; gap: 6px; }
+    .catalogue-nav a { padding-block: 6px; min-height: 48px; }
+  }
+</style>

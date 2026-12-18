@@ -5,6 +5,7 @@ export type Project = {
   artifactSha256?: string;
   publication?: 'preview' | 'published';
   storeUrl?: string;
+  storeOnly?: true;
   supportUrl?: string;
   privacyUrl?: string;
   watchPlatforms?: WatchPlatform[];
@@ -100,7 +101,7 @@ export const projects: Project[] = [
     "name": "Dynamic",
     "kind": "watchface",
     "description": "A clock that makes room for your day.",
-    "version": "1.0.2",
+    "version": "1.0.6",
     "repo": "https://github.com/xefensor/pebble-watchface-dynamic",
     "licence": {
       "name": "PolyForm Noncommercial 1.0.0",
@@ -147,14 +148,14 @@ export const projects: Project[] = [
       }
     },
     "uuid": "cc1281f1-3b4d-45b5-b235-6881b1fd8fbd",
-    "artifactSha256": "4abb6fcc9197f60d0f69e235030043a09ef03629336e6c59c1e6b35e5eb915ca",
+    "artifactSha256": "f037ee9fab4feaf100428d266cf161253a9e5ea0ad39b8551d3f8e52797f34bf",
     "storeArtwork": {
       "mark": "/images/store/dynamic-xoce-icons-20261114-mark.svg",
       "shareImage": "/images/store/dynamic-xoce-screenshots-20261114-banner-emery.png"
     },
     "storeUrl": "https://apps.repebble.com/5db601a9303a4eb7baa90331",
-    "tag": "v1.0.2",
-    "download": "https://github.com/xefensor/pebble-watchface-dynamic/releases/download/v1.0.2/Dynamic-1.0.2.pbw"
+    "tag": "v1.0.6",
+    "download": "https://github.com/xefensor/pebble-watchface-dynamic/releases/download/v1.0.6/Dynamic-1.0.6.pbw"
   },
   {
     "slug": "dashboard",
@@ -173,7 +174,7 @@ export const projects: Project[] = [
     "name": "Dashboard",
     "kind": "app",
     "description": "Your activity, notifications and pins. One overview.",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "repo": "https://github.com/xefensor/pebble-app-dashboard",
     "licence": {
       "name": "PolyForm Noncommercial 1.0.0",
@@ -219,14 +220,14 @@ export const projects: Project[] = [
       }
     },
     "uuid": "f76f9fc1-2944-4248-bcc5-3eea2af0183b",
-    "artifactSha256": "98e0c2098f769a6963b26a2f7003953aecf44a7a8c95ad76ef059d2776f63b72",
+    "artifactSha256": "3f1fed5dfa0140b92cce491e3c239f147688bf07e567afbd1a781e2a3a214fea",
     "storeArtwork": {
       "mark": "/images/store/dashboard-xoce-icons-20261114-mark.svg",
       "shareImage": "/images/store/dashboard-xoce-screenshots-20261114-banner-emery.png"
     },
     "storeUrl": "https://apps.repebble.com/603d814e961c40308c98ce63",
-    "tag": "v1.0.2",
-    "download": "https://github.com/xefensor/pebble-app-dashboard/releases/download/v1.0.2/Dashboard-1.0.2.pbw"
+    "tag": "v1.0.3",
+    "storeOnly": true
   },
   {
     "slug": "timer",
@@ -244,7 +245,7 @@ export const projects: Project[] = [
     "name": "Timer",
     "kind": "app",
     "description": "Set a timer. Keep it ready for next time.",
-    "version": "1.0.3",
+    "version": "1.0.5",
     "repo": "https://github.com/xefensor/pebble-app-timer",
     "licence": {
       "name": "PolyForm Noncommercial 1.0.0",
@@ -291,14 +292,14 @@ export const projects: Project[] = [
       }
     },
     "uuid": "50e9ef12-a5ab-4369-a3b5-3447bfba5151",
-    "artifactSha256": "33bc8ee06bbcc084a70d133a6f126bc4bcb0b90f3e46f5823dc78ea5b38171f6",
+    "artifactSha256": "30888356d68c25370aa1a35a2f43653b0e4ce301bce3b3a3da7e5435586d8b99",
     "storeArtwork": {
       "mark": "/images/store/timer-xoce-icons-20261114-mark.svg",
       "shareImage": "/images/store/timer-xoce-screenshots-20261114-banner-emery.png"
     },
     "storeUrl": "https://apps.repebble.com/2f8f8cfd4e7e442fb724dac7",
-    "tag": "v1.0.3",
-    "download": "https://github.com/xefensor/pebble-app-timer/releases/download/v1.0.3/Timer-1.0.3.pbw"
+    "tag": "v1.0.5",
+    "download": "https://github.com/xefensor/pebble-app-timer/releases/download/v1.0.5/Timer-1.0.5.pbw"
   },
   {
     "slug": "open-activity",
@@ -319,7 +320,7 @@ export const projects: Project[] = [
     "name": "Open Activity",
     "kind": "app",
     "description": "From the activity you see to the app behind it.",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "repo": "https://github.com/xefensor/pebble-app-open-activity",
     "licence": {
       "name": "PolyForm Noncommercial 1.0.0",
@@ -369,14 +370,14 @@ export const projects: Project[] = [
       "halftone"
     ],
     "uuid": "d2d0bf48-cf4c-42f6-8b5f-3657fb2de4e9",
-    "artifactSha256": "bcf32d22f9f9cb3227e2070b763b514ea7202ae503455311ee5b8de1ee98d301",
+    "artifactSha256": "efabe128bec90938d0821a56b67e47e259ffaf4b54132ae3972561f97785e693",
     "storeArtwork": {
       "mark": "/images/store/open-activity-xoce-icons-20261114-mark.svg",
       "shareImage": "/images/store/open-activity-xoce-screenshots-20261114-banner-emery.png"
     },
     "storeUrl": "https://apps.repebble.com/59af0a59f7a34cb09a79bcbe",
-    "tag": "v1.0.2",
-    "download": "https://github.com/xefensor/pebble-app-open-activity/releases/download/v1.0.2/Open-Activity-1.0.2.pbw"
+    "tag": "v1.0.3",
+    "storeOnly": true
   },
   {
     "slug": "halftone",
@@ -386,7 +387,7 @@ export const projects: Project[] = [
     "platform": "PebbleOS",
     "compatibility": "Pebble Time 2 and Round 2",
     "status": "Published in Pebble Store",
-    "version": "1.10.3",
+    "version": "1.10.4",
     "repo": "https://github.com/xefensor/halftone-watchface",
     "licence": {
       "name": "PolyForm Noncommercial 1.0.0",
@@ -445,14 +446,14 @@ export const projects: Project[] = [
       }
     },
     "uuid": "d4dd5046-53be-4624-99e8-46e0b377fe66",
-    "artifactSha256": "199fdad4a20a885f66216075ed07bd336b86fe50c574413f8a5f89a3fc086a9d",
+    "artifactSha256": "68acb15b31369fd716bfe14353169b9badda6eb380b65a987e574be9c8a93db5",
     "storeArtwork": {
       "mark": "/images/store/halftone-xoce-icons-20261114-mark.svg",
       "shareImage": "/images/store/halftone-xoce-screenshots-20261114-banner-emery.png"
     },
     "storeUrl": "https://apps.repebble.com/48d7f4eab704414c8bc1fa7e",
-    "tag": "v1.10.3",
-    "download": "https://github.com/xefensor/halftone-watchface/releases/download/v1.10.3/Halftone-1.10.3.pbw"
+    "tag": "v1.10.4",
+    "storeOnly": true
   },
   {
     "slug": "chmu-weather",
@@ -462,7 +463,7 @@ export const projects: Project[] = [
     "platform": "PebbleOS",
     "compatibility": "Pebble phone app with plugins · Czech weather locations",
     "status": "Published in Pebble Store",
-    "version": "1.0.4",
+    "version": "1.0.5",
     "repo": "https://github.com/xefensor/pebble-chmu-weather",
     "licence": {
       "name": "PolyForm Noncommercial 1.0.0",
@@ -503,14 +504,14 @@ export const projects: Project[] = [
     "privacyUrl": "/projects/chmu-weather/privacy/",
     "watchPlatforms": [],
     "uuid": "00866104-6ce5-4ae3-952f-9800f437442c",
-    "artifactSha256": "6c57e1191d470cd720e4989b5b1c677747c00fab267c60601f0bc24af8d9af5b",
+    "artifactSha256": "5b9abe69dcf72987856404dc00012b55c042a798a5456e5fa7a2dc962b689d39",
     "storeArtwork": {
       "mark": "/images/store/chmu-weather-xoce-icons-20261114-mark.svg",
       "shareImage": "/images/store/chmu-weather-xoce-screenshots-20261114-banner-phone.png"
     },
     "storeUrl": "https://apps.repebble.com/ef7111ffaeaf4593aaaa85ed",
-    "tag": "v1.0.4",
-    "download": "https://github.com/xefensor/pebble-chmu-weather/releases/download/v1.0.4/CHMU-Weather-1.0.4.pbw"
+    "tag": "v1.0.5",
+    "download": "https://github.com/xefensor/pebble-chmu-weather/releases/download/v1.0.5/CHMU-Weather-1.0.5.pbw"
   },
   {
     "slug": "activities",

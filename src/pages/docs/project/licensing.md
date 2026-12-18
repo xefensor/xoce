@@ -26,7 +26,7 @@ Each repository’s licence and required notices are authoritative for its code.
 
 ## Source and release identity
 
-Project pages identify the current published versions and link to their exact GitHub releases. A release can include an installable PBW, a buildable source archive, debugging files and checksums, depending on the project. The [developer build reference](/docs/develop/building/#library-versions) distinguishes public library releases from newer snapshots bundled in apps.
+Project pages identify the current published versions and link to matching GitHub releases where available. A release can include an installable PBW, a buildable source archive, debugging files and checksums, depending on the project. The [developer build reference](/docs/develop/building/#library-versions) distinguishes public library releases from newer snapshots bundled in apps.
 
 Published tags and archives keep their original source and bytes. Later documentation updates on a repository’s default branch do not replace that tested release snapshot. The source archive or release notes identify the relevant source commit.
 

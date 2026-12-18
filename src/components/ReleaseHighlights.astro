@@ -5,13 +5,13 @@ import Icon from './Icon.astro';
 interface Props { project: Project }
 const { project } = Astro.props;
 const highlights = highlightsForProject(project);
-const releaseUrl = `${project.repo?.replace(/\/$/, '')}/releases/tag/${project.tag}`;
+
 ---
 {highlights && <section class="release-highlights" aria-labelledby="release-highlights-title" data-release-highlights={project.slug} data-release-tag={project.tag}>
   <header>
     <p class="eyebrow">Latest release</p>
     <h2 id="release-highlights-title">What changed in v{project.version}</h2>
-    <a class="release-notes-link" href={releaseUrl}>Full release notes<Icon name="external" size={15}/></a>
+    <a class="release-notes-link" href={highlights.source}>{project.storeOnly ? 'Pebble Store listing' : 'Full release notes'}<Icon name="external" size={15}/></a>
   </header>
   <ul>{highlights.changes.map(change => <li>{change}</li>)}</ul>
 </section>}

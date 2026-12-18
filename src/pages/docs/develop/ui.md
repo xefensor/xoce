@@ -85,7 +85,7 @@ The settings controller remains your responsibility:
 - Prevent an old asynchronous poll from replacing a newer Save or edit. Update a live status only when its message changes.
 - Keep controls and recovery actions reachable on a narrow screen, enlarged text and an open keyboard.
 
-The current [Timer settings controller](https://github.com/xefensor/pebble-app-timer/blob/v1.0.3/src/pkjs/settings-page.js) is an app example with independent display and alarm preferences. Its behaviour is app-owned code, not a hidden UI-library API.
+The [Timer v1.0.3 settings controller](https://github.com/xefensor/pebble-app-timer/blob/v1.0.3/src/pkjs/settings-page.js) is an app example with independent display and alarm preferences. Its behaviour is app-owned code, not a hidden UI-library API.
 
 ## Validate in your app
 

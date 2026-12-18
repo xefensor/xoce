@@ -1,74 +1,83 @@
 {
-  "scope": "Final integrated and committed builds, with final hashes and exact native gallery reuse proof. GitHub releases and manual Store submission are separate publication states.",
+  "scope": "Current public Pebble Store packages, checked 2026-12-18. GitHub downloads are only listed when their bytes match; Store-only entries do not imply source-build equivalence or new screenshots.",
   "artifacts": [
     {
       "product": "Dynamic",
-      "version": "1.0.2",
+      "version": "1.0.6",
       "uuid": "cc1281f1-3b4d-45b5-b235-6881b1fd8fbd",
       "watchPlatforms": [
         "emery",
         "gabbro"
       ],
-      "sha256": "4abb6fcc9197f60d0f69e235030043a09ef03629336e6c59c1e6b35e5eb915ca",
-      "sourceCommit": "2254f08ac3a574df11ccb23ea6e3337e53bbe3b2",
-      "sourceFile": "Dynamic-1.0.2.pbw"
-    },
-    {
-      "product": "Halftone",
-      "version": "1.10.3",
-      "uuid": "d4dd5046-53be-4624-99e8-46e0b377fe66",
-      "watchPlatforms": [
-        "emery",
-        "gabbro"
-      ],
-      "sha256": "199fdad4a20a885f66216075ed07bd336b86fe50c574413f8a5f89a3fc086a9d",
-      "sourceCommit": "22f4193c07fd28d4cffacce68bb89e425dcc3610",
-      "sourceFile": "Halftone-1.10.3.pbw"
-    },
-    {
-      "product": "Timer",
-      "version": "1.0.3",
-      "uuid": "50e9ef12-a5ab-4369-a3b5-3447bfba5151",
-      "watchPlatforms": [
-        "emery",
-        "gabbro"
-      ],
-      "sha256": "33bc8ee06bbcc084a70d133a6f126bc4bcb0b90f3e46f5823dc78ea5b38171f6",
-      "sourceCommit": "d777546af3c56d3d69c861a29cac093d4c5b260d",
-      "sourceFile": "Timer-1.0.3.pbw"
+      "sha256": "f037ee9fab4feaf100428d266cf161253a9e5ea0ad39b8551d3f8e52797f34bf",
+      "storeListing": "https://apps.repebble.com/5db601a9303a4eb7baa90331",
+      "storeArtifact": "https://appstore-api.repebble.com/api/assets/pbw/5db601a9303a4eb7baa90331/1.0.6/63fd82e9-49e3-4f25-8c59-1a130fed12be.pbw",
+      "sourceCommit": "53e5ab88f8b614d27fdd57db6f11dbfec86da902",
+      "sourceFile": "Dynamic-1.0.6.pbw",
+      "githubArtifact": "https://github.com/xefensor/pebble-watchface-dynamic/releases/download/v1.0.6/Dynamic-1.0.6.pbw"
     },
     {
       "product": "Dashboard",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "uuid": "f76f9fc1-2944-4248-bcc5-3eea2af0183b",
       "watchPlatforms": [
         "emery",
         "gabbro"
       ],
-      "sha256": "98e0c2098f769a6963b26a2f7003953aecf44a7a8c95ad76ef059d2776f63b72",
-      "sourceCommit": "415410e782b5aedbb9cfa03724aedc5dab785305",
-      "sourceFile": "Dashboard-1.0.2.pbw"
+      "sha256": "3f1fed5dfa0140b92cce491e3c239f147688bf07e567afbd1a781e2a3a214fea",
+      "storeListing": "https://apps.repebble.com/603d814e961c40308c98ce63",
+      "storeArtifact": "https://appstore-api.repebble.com/api/assets/pbw/603d814e961c40308c98ce63/1.0.3/f3cc2885-d0af-47e0-a93f-fedf6986f045.pbw"
+    },
+    {
+      "product": "Timer",
+      "version": "1.0.5",
+      "uuid": "50e9ef12-a5ab-4369-a3b5-3447bfba5151",
+      "watchPlatforms": [
+        "emery",
+        "gabbro"
+      ],
+      "sha256": "30888356d68c25370aa1a35a2f43653b0e4ce301bce3b3a3da7e5435586d8b99",
+      "storeListing": "https://apps.repebble.com/2f8f8cfd4e7e442fb724dac7",
+      "storeArtifact": "https://appstore-api.repebble.com/api/assets/pbw/2f8f8cfd4e7e442fb724dac7/1.0.5/9d30a7de-d151-4f91-8bb0-f837030eba4f.pbw",
+      "sourceCommit": "9dccf2edb862ba0f03f2dd4e2d3e3f979a6980e1",
+      "sourceFile": "Timer-1.0.5.pbw",
+      "githubArtifact": "https://github.com/xefensor/pebble-app-timer/releases/download/v1.0.5/Timer-1.0.5.pbw"
     },
     {
       "product": "Open Activity",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "uuid": "d2d0bf48-cf4c-42f6-8b5f-3657fb2de4e9",
       "watchPlatforms": [
         "emery",
         "gabbro"
       ],
-      "sha256": "bcf32d22f9f9cb3227e2070b763b514ea7202ae503455311ee5b8de1ee98d301",
-      "sourceCommit": "3c4a5cc53cc0ba02a2e2a55665226d733466d463",
-      "sourceFile": "Open-Activity-1.0.2.pbw"
+      "sha256": "efabe128bec90938d0821a56b67e47e259ffaf4b54132ae3972561f97785e693",
+      "storeListing": "https://apps.repebble.com/59af0a59f7a34cb09a79bcbe",
+      "storeArtifact": "https://appstore-api.repebble.com/api/assets/pbw/59af0a59f7a34cb09a79bcbe/1.0.3/7769cb7a-6354-4ffe-8b04-b587b53e9f2c.pbw"
+    },
+    {
+      "product": "Halftone",
+      "version": "1.10.4",
+      "uuid": "d4dd5046-53be-4624-99e8-46e0b377fe66",
+      "watchPlatforms": [
+        "emery",
+        "gabbro"
+      ],
+      "sha256": "68acb15b31369fd716bfe14353169b9badda6eb380b65a987e574be9c8a93db5",
+      "storeListing": "https://apps.repebble.com/48d7f4eab704414c8bc1fa7e",
+      "storeArtifact": "https://appstore-api.repebble.com/api/assets/pbw/48d7f4eab704414c8bc1fa7e/1.10.4/caed1f25-eb1b-4a64-adaa-06d8ae08efb7.pbw"
     },
     {
       "product": "ČHMÚ Weather",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "uuid": "00866104-6ce5-4ae3-952f-9800f437442c",
       "watchPlatforms": [],
-      "sha256": "6c57e1191d470cd720e4989b5b1c677747c00fab267c60601f0bc24af8d9af5b",
-      "sourceCommit": "7a5ee8af666d7f87c7e802a8517909ae2b4e1a7a",
-      "sourceFile": "CHMU-Weather-1.0.4.pbw"
+      "sha256": "5b9abe69dcf72987856404dc00012b55c042a798a5456e5fa7a2dc962b689d39",
+      "storeListing": "https://apps.repebble.com/ef7111ffaeaf4593aaaa85ed",
+      "storeArtifact": "https://appstore-api.repebble.com/api/assets/pbw/ef7111ffaeaf4593aaaa85ed/1.0.5/73fe4d76-9a34-4b46-b763-6557b4943249.pbw",
+      "sourceCommit": "911ff4ea5469e52cf084e3d6c43cbe064d0de84e",
+      "sourceFile": "CHMU-Weather-1.0.5.pbw",
+      "githubArtifact": "https://github.com/xefensor/pebble-chmu-weather/releases/download/v1.0.5/CHMU-Weather-1.0.5.pbw"
     }
   ]
 }

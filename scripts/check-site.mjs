@@ -424,7 +424,8 @@ for (const project of projects) {
     if (!project.download.startsWith(project.repo?.replace(/\/$/, '') + '/releases/download/' + project.tag + '/')) problems.push(`${route}: download is not pinned to its declared repository and release`);
     if (project.kind !== 'library' && !project.download.endsWith('-' + project.version + '.pbw')) problems.push(`${route}: PBW filename/version differ`);
     needsLink(route, project.download, 'exact released download');
-  } else if (project.kind !== 'library' && project.publication !== 'preview') problems.push(`${route}: published app is missing a download`);
+  } else if (project.kind !== 'library' && project.publication !== 'preview' && !project.storeOnly) problems.push(`${route}: published app is missing a download`);
+  if (project.storeOnly && (project.publication !== 'published' || project.download || links.some(href=>/\.pbw(?:$|[?#])/i.test(href)))) problems.push(`${route}: Store-only product must be published with no PBW download links`);
   if (project.publication === 'published') { needsLink(route, project.storeUrl, 'public Store listing'); if (!main.includes('data-install-state="published"')) problems.push(`${route}: published installation action missing`); }
   if (project.publication === 'preview' && (project.download || project.storeUrl)) problems.push(`${route}: preview advertises an unverified install`);
   if (project.publication === 'preview' && !main.includes('data-install-state="preview"')) problems.push(`${route}: release preparation must be visible`);
@@ -449,6 +450,8 @@ for (const project of catalogueProducts) {
   const artifact=reviewed.artifacts.find(a=>a.product===project.name);
   if (!artifact || artifact.version!==project.version || artifact.uuid.toLowerCase()!==project.uuid?.toLowerCase() || artifact.sha256!==project.artifactSha256 || JSON.stringify(artifact.watchPlatforms)!==JSON.stringify([...(project.watchPlatforms??[])].sort())) problems.push(project.name+': website differs from the inspected PBW');
 }
+const historicalReview=JSON.parse(fs.readFileSync(path.join(root,'docs/qa/store-publication-2026-11-14/reviewed-artifacts.json'),'utf8'));
+const reviewedPackage=(project,version)=>[...reviewed.artifacts,...historicalReview.artifacts].find(a=>a.product===project?.name && a.uuid===project?.uuid && a.version===version);
 const provenance = JSON.parse(fs.readFileSync(path.join(root, 'docs/asset-provenance.json'), 'utf8'));
 const fonts=JSON.parse(fs.readFileSync(path.join(root,'public/fonts/xoce/provenance.json'),'utf8'));
 for(const font of fonts.exports){
@@ -507,21 +510,21 @@ for (const example of setupExamples) {
   for (const other of setupExamples.filter(item => item.project.slug !== slug)) {
     if (!visibilityRules.some(selectors => selectors.split(',').some(selector => selector.includes(`:has(#${radioId}:checked)`) && selector.includes(`.setup-face-${other.project.slug}`)))) problems.push(`${setupRoute}: the ${slug} radio must switch the alternate setup using CSS without JavaScript`);
   }
-  if (!visibleText(face.match(/<h3\b[^>]*>([\s\S]*?)<\/h3>/i)?.[1] ?? '').includes(`${example.project.name} · v${example.project.version}`)) problems.push(`${setupRoute}: ${slug} setup must identify its current settings version`);
+  if (!visibleText(face.match(/<h3\b[^>]*>([\s\S]*?)<\/h3>/i)?.[1] ?? '').includes(`${example.project.name} · v${example.captureVersion} example`)) problems.push(`${setupRoute}: ${slug} setup must identify its captured settings version`);
   const anchors = [...face.matchAll(/<a\b[^>]*>/gi)].flatMap(match => references(match[0]));
   const images = [...face.matchAll(/<img\b[^>]*>/gi)].flatMap(match => references(match[0]));
   const figures = [...face.matchAll(/<figure\b[^>]*>[\s\S]*?<\/figure>/gi)].map(match => match[0]);
   for (const image of [example.landing, example.priority, example.save, example.watch]) {
     const capture = provenance.images.find(entry => entry.site_path === image.image);
     const kind = image === example.watch ? 'native-emulator-screenshot' : 'packaged-settings-browser-preview';
-    if (!capture || capture.evidence_type !== kind || capture.capture_version !== image.version || capture.width !== image.width || capture.height !== image.height || !representsRelease(capture, example.project.version, example.project.artifactSha256)) problems.push(`${setupRoute}: ${slug} illustrated capture differs from its version, dimensions or checked PBW: ${image.image}`);
+    if (!capture || capture.evidence_type !== kind || capture.capture_version !== image.version || capture.width !== image.width || capture.height !== image.height || !representsRelease(capture, example.captureVersion, reviewedPackage(example.project,example.captureVersion)?.sha256)) problems.push(`${setupRoute}: ${slug} illustrated capture differs from its version, dimensions or checked PBW: ${image.image}`);
     if (image === example.priority || image === example.save) {
       const crop = capture?.display_crop, viewport = capture?.source_viewport;
       if (!crop || !['x', 'y', 'width', 'height'].every(key => Number.isInteger(crop[key])) || crop.x < 0 || crop.y < 0 || crop.width <= 0 || crop.height <= 0 || crop.x + crop.width > image.width || crop.y + crop.height > image.height || crop.width !== image.displayWidth || crop.height !== image.displayHeight || viewport?.width !== image.width || viewport?.height !== image.height) problems.push(`${setupRoute}: ${slug} settings crop must fit its unchanged full browser capture and match the displayed pane`);
     }
     if (!anchors.includes(image.image) || !images.includes(image.image)) problems.push(`${setupRoute}: each ${slug} setup image must link to its unchanged full capture: ${image.image}`);
     const caption = figures.filter(figure => references(figure).includes(image.image)).map(figure => visibleText(figure.match(/<figcaption\b[^>]*>([\s\S]*?)<\/figcaption>/i)?.[1] ?? '')).find(text => text.includes(`v${image.version}`));
-    if (!caption || (image.version !== example.project.version && (!caption.includes(`v${example.project.version}`) || !/reus|represent/i.test(caption)))) problems.push(`${setupRoute}: ${slug} setup captions must retain actual capture and represented versions`);
+    if (!caption || (image.version !== example.captureVersion && (!caption.includes(`v${example.captureVersion}`) || !/reus|represent/i.test(caption)))) problems.push(`${setupRoute}: ${slug} setup captions must retain actual capture and represented versions`);
     const mirrored = publicCaptures.find(entry => entry.site_path === image.image);
     if (!capture || !mirrored || ['sha256', 'capture_version', 'source_pbw_sha256', 'evidence_type', 'width', 'height', 'represented_release', 'represented_pbw_sha256', 'release_reuse_proof'].some(key => capture[key] !== mirrored[key]) || ['display_crop', 'source_viewport'].some(key => ['x', 'y', 'width', 'height'].some(dimension => capture?.[key]?.[dimension] !== mirrored?.[key]?.[dimension]))) problems.push(`${setupRoute}: ${slug} setup capture must have matching public provenance: ${image.image}`);
   }
@@ -548,9 +551,11 @@ for (const [slug, screenshots] of Object.entries(screenshotGalleries)) {
   if (!project?.showcase || !screenshots.some(screenshot => screenshot.image === project.showcase.image)) problems.push(`${slug}: illustrated feature must use a capture from its verified gallery`);
   if (!markup.includes('id="story-title"') || !markup.includes('id="connection-title"')) problems.push(`${slug}: illustrated features or product connections are missing`);
   for (const screenshot of screenshots) {
+    const representedVersion=screenshot.representedReleaseVersion ?? screenshot.version;
+    const artifact=reviewedPackage(project,representedVersion);
     const capture = provenance.images.find(entry => entry.site_path === screenshot.image);
     const expectedEvidence = screenshot.kind === 'watch' ? 'native-emulator-screenshot' : 'packaged-settings-browser-preview';
-    if (!capture || capture.evidence_type !== expectedEvidence || capture.capture_version !== screenshot.version || !representsRelease(capture, project?.version, project?.artifactSha256) || (screenshot.representedReleaseVersion ?? screenshot.version) !== project?.version || (capture.source_url ?? '/preview-provenance.json') !== screenshot.source) problems.push(`${slug}: screenshot release, source or evidence classification differs: ${screenshot.image}`);
+    if (!capture || capture.evidence_type !== expectedEvidence || capture.capture_version !== screenshot.version || !artifact || !representsRelease(capture, representedVersion, artifact.sha256) || (capture.source_url ?? '/preview-provenance.json') !== screenshot.source) problems.push(`${slug}: screenshot release, source or evidence classification differs: ${screenshot.image}`);
     if (!capture || capture.width !== screenshot.width || capture.height !== screenshot.height) problems.push(`${slug}: gallery dimensions differ: ${screenshot.image}`);
     if (!references(markup).includes(screenshot.image) || !references(markup).includes(screenshot.source)) problems.push(`${slug}: screenshot or source link missing: ${screenshot.image}`);
     if (screenshot.kind === 'watch' && (screenshot.width !== (screenshot.platform==='gabbro'?260:200) || screenshot.height !== (screenshot.platform==='gabbro'?260:228))) problems.push(`${slug}: native watch capture proportions differ`);

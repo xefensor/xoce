@@ -19,4 +19,4 @@ Choose Dynamic or Halftone in Open Activity settings and match its shortcut choi
 
 ## Downloads
 
-The [product page](/projects/open-activity/) links to the current published version in Pebble Store and its matching GitHub PBW. For earlier versions, see [GitHub releases](https://github.com/xefensor/pebble-app-open-activity/releases).
+The [product page](/projects/open-activity/) links to the current published version in Pebble Store. For earlier source releases and downloads, see [GitHub releases](https://github.com/xefensor/pebble-app-open-activity/releases).

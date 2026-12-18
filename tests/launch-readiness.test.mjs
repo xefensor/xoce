@@ -55,3 +55,16 @@ test('published deployment retains complete release and PBW verification',async(
   assert.ok((await verifyWebsiteDeployment(project,fixture({latest_release:{...listing.latest_release,version:'1.2.2'}}))).some(error=>error.includes('version')));
   const request=fixture();assert.ok((await verifyWebsiteDeployment(project,async url=>url===project.download?response(Buffer.from('different PBW')):request(url))).some(error=>error.includes('bytes')));
 });
+test('Store-only catalogue entries require the exact shipped PBW and never accept a GitHub download',async()=>{
+  const entry={...project,storeOnly:true,download:undefined};
+  const request=fixture();
+  const storeOnlyRequest=async url=>{
+    assert.ok(!url.includes('github.com'),'A Store-only install must not rely on an older GitHub release');
+    return request(url);
+  };
+  assert.deepEqual(await verifyWebsiteDeployment(entry,storeOnlyRequest),[]);
+  assert.ok((await verifyWebsiteDeployment(entry,async url=>url.endsWith('.pbw')?response(Buffer.from('different PBW')):storeOnlyRequest(url))).some(error=>error.includes('bytes')));
+  assert.ok((await verifyWebsiteDeployment({...entry,download:project.download},storeOnlyRequest)).some(error=>error.includes('must not advertise')));
+  assert.ok((await verifyWebsiteDeployment({...entry,storeOnly:undefined},storeOnlyRequest)).some(error=>error.includes('GitHub PBW')));
+  assert.ok((await verifyRelease(entry,storeOnlyRequest)).some(error=>error.includes('GitHub PBW')));
+});

@@ -1,6 +1,7 @@
 # Publishing the XOCE website
 
-Xef authorized public deployment of the approved website on 2026-11-14. All six current consumer products are now published, with matching Store/GitHub PBW bytes verified that day. App publication remains separate from website deployment. The main workflow runs `npm run check:deployment` before uploading Pages: each published record must pass complete public Store/GitHub artifact verification, while any future preview record must not advertise installation links. Normal build/reference/browser checks enforce that distinction too. `npm run check:launch` requires all six app releases to be published with matching exact bytes. See the [launch checklist](launch-checklist.md).
+Xef authorized public deployment of the approved website on 2026-11-14. App publication remains separate from website deployment. `npm run check:deployment` verifies every published app's current Store identity, version, platforms and exact PBW hash. Use explicit `storeOnly: true` without `download` when the current build has no matching public GitHub PBW. Where a download is offered, the Store and tagged GitHub PBWs must match byte for byte. Preparation records cannot have installation links. `npm run check:launch` remains the stricter all-app cross-channel gate. See the [launch checklist](launch-checklist.md) for the original activation.
+
 
 The site is published at **https://xefensor.github.io/xoce/** from `main` in
 [xefensor/xoce](https://github.com/xefensor/xoce). Xef explicitly requested GitHub

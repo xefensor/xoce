@@ -5,6 +5,7 @@ import '../styles/setup-guide.css';
 ---
 <section class="setup-walkthrough" aria-labelledby="illustrated-first-setup" data-setup-walkthrough>
   <h2 id="illustrated-first-setup">A countdown on your watchface, in pictures</h2>
+  <p>The pictures are from the versions labelled below. Newer settings may look different.</p>
   <p>Install <a href={sitePath('/projects/timer/')}>Timer</a> and one watchface, then follow its settings below. If Timer is new to you, <a href="#timer">try a one-minute countdown on its own</a> first.</p>
   <aside class="setup-before" aria-label="Before sharing a countdown">
     <strong>First, in the Pebble phone app</strong>
@@ -16,7 +17,7 @@ import '../styles/setup-guide.css';
     {setupExamples.map((example, index) => <label><input type="radio" name="setup-watchface" id={`setup-${example.project.slug}`} value={example.project.slug} checked={index === 0}/><span>{example.project.name}</span></label>)}
   </fieldset>
   {setupExamples.map(example => <section class={`setup-face setup-face-${example.project.slug}`} aria-labelledby={`setup-${example.project.slug}-title`} data-setup-face={example.project.slug}>
-    <h3 id={`setup-${example.project.slug}-title`}>{example.project.name} · v{example.project.version}</h3>
+    <h3 id={`setup-${example.project.slug}-title`}>{example.project.name} · v{example.captureVersion} example</h3>
     <ol class="setup-steps">
       <li>
         <div class="setup-step-copy"><h4>Open {example.category}</h4><p>Use the gear on {example.project.name}’s page in Pebble, then choose <strong>{example.category}</strong>. These are the watchface’s settings, separate from Pebble’s own permissions screen.</p></div>

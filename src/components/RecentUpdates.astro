@@ -1,0 +1,37 @@
+---
+import Icon from './Icon.astro';
+import { sitePath } from '../lib/site';
+import { consumerProjects } from '../data/projects';
+import { highlightsForProject } from '../data/release-highlights';
+
+const updates = [
+  { slug: 'dynamic', tag: 'v1.0.6', note: 'Optional black corners on Time 2' },
+  { slug: 'timer', tag: 'v1.0.5', note: 'Sort saved timers and start or pause with a hold' },
+].flatMap(({slug, tag, note}) => {
+  const project = consumerProjects.find(p => p.slug === slug);
+  return project?.tag === tag && highlightsForProject(project) ? [{project, note}] : [];
+});
+---
+{updates.length > 0 && <section class="recent-updates" aria-labelledby="recent-updates-title">
+  <h2 id="recent-updates-title">What’s new</h2>
+  <ul>{updates.map(({project,note}) => (
+    <li><a href={sitePath(`/projects/${project.slug}/#release-highlights-title`)}>
+      <span><strong>{project.name}</strong> <span class="update-version">v{project.version}</span><small>{note}</small></span>
+      <Icon name="arrow" size={17}/>
+    </a></li>
+  ))}</ul>
+</section>}
+<style>
+  .recent-updates { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:14px 26px; padding:16px 0 18px; border-block:1px solid var(--line); margin-bottom:36px; }
+  h2 { font-size:1.26rem; margin:0; }
+  ul { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 18px; margin:0; padding:0; list-style:none; }
+  a { display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:44px; height:100%; padding:6px 12px; border-radius:8px; text-decoration:none; }
+  a:hover { background:color-mix(in srgb,var(--accent-text) 9%,transparent); }
+  .update-version,small { color:var(--muted); font-size:.8rem; }
+  small { display:block; line-height:1.3; }
+  @media (max-width:700px) {
+    .recent-updates { grid-template-columns:1fr; gap:8px; margin-bottom:26px; }
+    ul { grid-template-columns:1fr; gap:2px; }
+    a { padding-inline:0; }
+  }
+</style>

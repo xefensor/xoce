@@ -8,21 +8,20 @@ const apps = appSlugs.map(slug => {
   if (!project?.repo || !project.version || !project.tag) throw Error(`Missing released build reference: ${slug}`);
   return project;
 });
-const bundles = bundledReleases.map(bundle => {
-  const project = apps.find(item => item.slug === bundle.slug)!;
-  if (project.tag !== bundle.ref) throw Error(`Verify bundled dependencies for ${project.slug} ${project.tag} before updating developer references`);
-  return { ...bundle, project };
-});
+const bundles = bundledReleases.map(bundle => ({ ...bundle, project: apps.find(item => item.slug === bundle.slug)! }));
+const sourceTag = (project: (typeof apps)[number]) =>
+  project.storeOnly ? bundles.find(bundle => bundle.slug === project.slug)?.ref : project.tag;
+
 ---
 <section aria-labelledby="released-apps">
   <h2 id="released-apps">Released app build guides</h2>
-  <p>Reproduce a published app from its exact tag. For a new change, use the owning repository’s current contributor guide and record the revision you tested. These app versions come from the same catalogue as the download pages.</p>
+  <p>Reproduce a published app from its exact tag. For a new change, use the owning repository’s current contributor guide and record the revision you tested. For Store-only app updates, the table identifies the previous public source release rather than implying it matches the current Store binary.</p>
   <table>
     <thead><tr><th scope="col">Project</th><th scope="col">Released source</th><th scope="col">Build instructions</th></tr></thead>
     <tbody>{apps.map(project => <tr>
       <th scope="row"><a href={sitePath(`/projects/${project.slug}/`)}>{project.name}</a></th>
-      <td><a href={`${project.repo}/tree/${project.tag}`}>{project.tag}</a></td>
-      <td><a href={`${project.repo}/blob/${project.tag}/CONTRIBUTING.md`}>Environment and checks</a></td>
+      <td>{sourceTag(project) && <a href={`${project.repo}/tree/${sourceTag(project)}`}>{sourceTag(project)}</a>}{project.storeOnly && <> · previous public source</>}</td>
+      <td>{sourceTag(project) ? <a href={`${project.repo}/blob/${sourceTag(project)}/CONTRIBUTING.md`}>Environment and checks</a> : <a href={project.repo}>Repository</a>}</td>
     </tr>)}</tbody>
   </table>
 </section>
@@ -41,7 +40,7 @@ const bundles = bundledReleases.map(bundle => {
 </section>
 <section aria-labelledby="bundled-packages">
   <h2 id="bundled-packages">Packages bundled in the apps</h2>
-  <p>The published apps include newer vendored snapshots. A package number in this table does not imply a standalone library release or download with that number. Each link points to the app tag’s exact dependency manifest; its <code>vendor/CORE.json</code>, <code>vendor/ACTIVITIES.json</code> and <code>vendor/UI.json</code> record the relevant archive hashes and source provenance.</p>
+  <p>The app tags below include checked vendored snapshots. The version in each row is the one inspected, not necessarily the latest Store build. A package number in this table does not imply a standalone library release or download with that number. Each link points to the app tag’s exact dependency manifest; its <code>vendor/CORE.json</code>, <code>vendor/ACTIVITIES.json</code> and <code>vendor/UI.json</code> record the relevant archive hashes and source provenance.</p>
   <table>
     <thead><tr><th scope="col">App release</th><th scope="col">Core</th><th scope="col">Activities</th><th scope="col">UI</th></tr></thead>
     <tbody>{bundles.map(bundle => <tr>

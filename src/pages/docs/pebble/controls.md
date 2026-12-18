@@ -25,6 +25,12 @@ New to Activities? [Learn how a Timer countdown reaches your watchface](/docs/pe
 
 **New** opens at 00:10:00 with **minutes** selected. Up and Down change the highlighted value; Select advances to seconds, and Select on that final field starts the timer. To set hours, press Back from minutes first. From the countdown detail, Back returns to the list; another Back returns to your watchface. Durations range from five seconds to 24 hours.
 
+### Start, pause or sort from the list
+
+Hold **Select** (the middle button) on a saved timer to start, pause or resume it. Tap **Select** to open its details as before. Running timers stay at the top, ordered by which one rings next.
+
+To sort saved timers by duration, open any timer, press **Down** for **More options**, then choose **Sort timers → Shortest first**. Running timers still come first.
+
 ### Reset without restarting
 
 Open the timer, choose **More options → Reset**, and leave it **Ready**. Reset stops that run and restores its saved repeat duration. It stays stopped after closing and reopening Timer. Select starts it again when you are ready.
